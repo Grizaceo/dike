@@ -1,0 +1,4 @@
+Ley de Ejemplo de Datos del País Ejemplo (texto ficticio de prueba, no es ley real)
+
+Artículo 1. Objeto. Esta ley ficticia de ejemplo tiene por objeto ilustrar el procedimiento de construcción de paquetes por país.
+Artículo 2. Atribución. Todo paquete construido con el constructor debe declarar la atribución exigida por la fuente oficial de cada país.

@@ -1,0 +1,32 @@
+{
+  "pais": {
+    "codigo": "ej",
+    "nombre": "País Ejemplo (ficticio, solo para probar el constructor)",
+    "fuente_atribucion": "Fuente oficial del País Ejemplo (ficticia)",
+    "fuente_url": "https://ejemplo.invalid/fuente-oficial"
+  },
+  "patron_articulo": "^Artículo\\s+(\\d+)\\b",
+  "dataset_version": "2026-01-01",
+  "normas": [
+    {
+      "slug": "codigo_ejemplo",
+      "tipo": "codigo",
+      "titulo": "Código de Ejemplo del País Ejemplo (texto ficticio de prueba)",
+      "fuente_uri": "https://ejemplo.invalid/norma/codigo-ejemplo",
+      "fuente_documento_url": "https://ejemplo.invalid/fuente-oficial/codigo-ejemplo.txt",
+      "vigente_desde": "2020-01-01",
+      "anio": "2020",
+      "articulos_file": "codigo_ejemplo.txt"
+    },
+    {
+      "slug": "ley_ejemplo_datos",
+      "tipo": "ley",
+      "titulo": "Ley de Ejemplo de Datos del País Ejemplo (texto ficticio de prueba)",
+      "fuente_uri": "https://ejemplo.invalid/norma/ley-ejemplo-datos",
+      "fuente_documento_url": "https://ejemplo.invalid/fuente-oficial/ley-ejemplo-datos.txt",
+      "vigente_desde": "2021-06-15",
+      "anio": "2021",
+      "articulos_file": "ley_ejemplo_datos.txt"
+    }
+  ]
+}

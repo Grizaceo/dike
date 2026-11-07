@@ -1,0 +1,22 @@
+{
+  "pais": {
+    "codigo": "COMPLETAR: código corto del país en minúsculas (ej. cl, mx, ar, es)",
+    "nombre": "COMPLETAR: nombre del país",
+    "fuente_atribucion": "COMPLETAR: atribución exacta que exige tu fuente oficial",
+    "fuente_url": "COMPLETAR: URL pública de la fuente oficial (sin API key si tu fuente la exige, no la uses)"
+  },
+  "patron_articulo": "^Artículo\\s+(\\d+)\\b",
+  "dataset_version": "COMPLETAR: fecha de la versión descargada (AAAA-MM-DD)",
+  "normas": [
+    {
+      "slug": "COMPLETAR_slug_minusculas_sin_tildes",
+      "tipo": "COMPLETAR: codigo|ley|decreto|… (tal como lo llame tu fuente)",
+      "titulo": "COMPLETAR: título oficial completo de la norma",
+      "fuente_uri": "COMPLETAR: URI estable de la norma en la fuente oficial",
+      "fuente_documento_url": "COMPLETAR: URL del documento oficial descargado",
+      "vigente_desde": "COMPLETAR: AAAA-MM-DD (entrada en vigencia de la versión descargada)",
+      "anio": "COMPLETAR: año de la norma (para el identificador)",
+      "articulos_file": "COMPLETAR: ruta al .txt/.md descargado de la fuente oficial"
+    }
+  ]
+}
