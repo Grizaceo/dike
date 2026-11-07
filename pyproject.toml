@@ -8,7 +8,10 @@ version = "0.1.0"
 description = "Diké — verificación de citas normativas chilenas contra un corpus local, con commitment firmado y verificable por un tercero"
 readme = "README.md"
 requires-python = ">=3.11"
-# Sin campo `license`: la licencia todavía no está decidida (ver README).
+# MIT para código, esquemas y scripts de verificación (ver LICENSE y README).
+# El snapshot normativo bajo corpus/ tiene condiciones propias de la BCN/Ley
+# Chile (ver corpus/README.md); no se distribuye dentro del paquete.
+license = {text = "MIT"}
 dependencies = [
     "pydantic>=2.0",
     "pyyaml>=6.0",
