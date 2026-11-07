@@ -12,6 +12,40 @@ Thin adapter over the unchanged Diké citation verifier. Not affiliated with or 
 
 Checks citation identity, source text integrity and temporal evidence against a local corpus; **does not certify legal interpretation or substantive support**. An unresolved reference is not proof that a norm does not exist. Always report corpus and reference date.
 
+## How identifiers work (example map)
+
+`ejemplos/mapa-identificadores.md` (machine-readable: `.json`) is a small,
+verified map with 9 entries: cited text → legacy alias → canonical slug →
+GID v2, including negative cases (unregistered slug `S2`, truncated suffix
+that must not be guessed, non-canonical label that normalizes). It is an
+illustration, not the full registry: the complete registries live in
+`motor/dike_id/_generated/registries/`. Rule of thumb: format is not
+identity — a well-formed GID proves nothing about existence or currency.
+
+## Building a norm package for your country
+
+`scripts/construir_paquete_normas.py` is a curated, offline, stdlib-only
+builder (no network, no API keys): you download the texts from your
+country's official source (respecting its terms) and it turns them into a
+package with the same node structure Diké cites with evidence
+(`normas/`, `articulos/`, `vigencia/`, `provenance/`, `edges/`), canonical
+JSON, per-article `textSha256`, citability attestation and declared counts.
+
+```sh
+cd hermes-plugin   # desde la raíz del repositorio
+python scripts/construir_paquete_normas.py scaffold --pais mx --salida mi-pais.json
+python scripts/construir_paquete_normas.py build --config mi-pais.json --salida ./paquete-mi-pais
+python scripts/construir_paquete_normas.py validate --paquete ./paquete-mi-pais
+```
+
+`ejemplos/entrada-ejemplo/` is a fictional country you can run end-to-end
+to try the flow without touching real statutes; `ejemplos/pais-plantilla.json`
+is the annotated template. See `scripts/README.md` for details and the
+known limit: the manifest this builder writes is its own
+(`dike-country-pack-manifest-v1`), not the BCN/LeyChile manifest, so
+`dike starter install` will reject a non-Chilean package until the shipped
+validator is generalized. For Chile, use the sealed corpus below.
+
 ## Build and validation
 
 From the repository root:
@@ -23,7 +57,7 @@ hermes plugins validate hermes-plugin --install-deps
 PYTHONDONTWRITEBYTECODE=1 python -m pytest hermes-plugin/tests -q --confcutdir=hermes-plugin -p no:cacheprovider --basetemp="$TMPDIR/dike-plugin-tests"
 ```
 
-Set TMPDIR to a managed scratch directory before testing. The test command isolates this plugin from root conftest side effects. The generated `motor/` and `corpus/` are byte-identical to their source files. The engine is not imported into Hermes. Dependencies have upper bounds. Linux, Python >=3.12 (tar extraction filter), Hermes >=0.21.5 is declared; minimum-version compatibility, Python versions other than the tested runtime, and other operating systems require separate verification.
+Set TMPDIR to a managed scratch directory before testing. The test command isolates this plugin from root conftest side effects. The generated `motor/` and `corpus/` are byte-identical to their source files. The engine is not imported into Hermes. Dependencies have upper bounds. Linux is declared in `plugin.yaml` (`platforms: [linux]`, because the adapter uses `fcntl`); Hermes `>=0.21.5` is declared (`requires_hermes`). Python `>=3.12` is required in practice by `tarfile`'s `data` extraction filter, but `plugin.yaml` has no Python-version field: that minimum is documented here, not declared in the manifest, and was tested on Python 3.14. Minimum-version compatibility on other Python versions and other operating systems requires separate verification.
 
 Once the public release exists, install `<owner>/dike/hermes-plugin --ref <full commit SHA>` with `hermes plugins install`, then enable `dike`. Do not treat these placeholders as existing publication.
 
@@ -41,4 +75,4 @@ Never signs, accesses signing keys, writes NIF, promotes graph knowledge or call
 
 ## License
 
-The adapter and engine code are licensed under the [MIT License](../LICENSE). The statutory corpus snapshot under `corpus/` is derived from Ley Chile (Biblioteca del Congreso Nacional de Chile) and is subject to the provenance and public-source conditions documented in [`../corpus/README.md`](../corpus/README.md).
+The adapter and engine code are licensed under the [MIT License](../LICENSE) (path relative to this repository; a standalone plugin install does not carry that file). The statutory corpus snapshot under `corpus/` is derived from Ley Chile (Biblioteca del Congreso Nacional de Chile) and is subject to the provenance and public-source conditions documented in [`corpus/README.md`](corpus/README.md) (also at `../corpus/README.md` in this repository).

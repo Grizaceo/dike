@@ -37,8 +37,9 @@ from pathlib import Path
 _RAIZ = Path(__file__).resolve().parent
 _MOTOR = _RAIZ / "motor"
 _CORPUS = _RAIZ / "corpus"
-# pack_hash (16 hex del SHA-256 del árbol) del corpus vendorizado en corpus/: snapshot
-# chile-base d31d3dc0… (D2 + P12/P13), el mismo que firma el kit del hackathon (firma n.º 2).
+# pack_hash (16 hex del SHA-256 del árbol) del corpus vendorizado en corpus/:
+# paquete chile-base af1422d66d1e6eee (25 normas, snapshot e02a98f7… según
+# corpus/README.md), el mismo que firma el kit del hackathon (firma n.º 3).
 PACK_HASH = 'af1422d66d1e6eee'
 _USUARIO = "hermes"
 _NOMBRE_CORPUS = "chile-base"
