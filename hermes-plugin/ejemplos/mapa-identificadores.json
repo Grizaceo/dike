@@ -1,0 +1,125 @@
+{
+  "format": "dike-ejemplos-mapa-identificadores-v1",
+  "nota": "Mapa PEQUEÑO de ejemplo (no es el registro completo). Cada entrada fue verificada ejecutando dike_id (sintaxis_ok / violaciones / desde_legado) contra los registros vendorizados en motor/dike_id/_generated/registries/. Formato no es identidad: un GID bien formado no acredita existencia, vigencia ni aplicabilidad.",
+  "capas": [
+    {"capa": 1, "nombre": "texto citado", "ejemplo": "art. 1° del Código Civil", "que_es": "Lo que escribió el autor, en lenguaje natural."},
+    {"capa": 2, "nombre": "alias legado", "ejemplo": "cc", "que_es": "Código corto heredado de los almacenes (UMJ/grafo). No es canónico."},
+    {"capa": 3, "nombre": "slug canónico", "ejemplo": "codigo_civil", "que_es": "Nombre estable de la norma en el registro norms.json. Un alias puede apuntar a un slug; un slug no registrado es S2."},
+    {"capa": 4, "nombre": "GID v2", "ejemplo": "cl.v2.norma.codigo_civil:art:0001", "que_es": "Identidad parseable por la gramática dike-id 2.0.0. Se lee con parse() y se re-escribe con render()."}
+  ],
+  "entradas": [
+    {
+      "id": "ej-01",
+      "cita_texto": "art. 1° del Código Civil",
+      "alias_legado": "cc",
+      "slug_canonico": "codigo_civil",
+      "gid_runtime": "cl.norma.cc:art:0001",
+      "gid_v2": "cl.v2.norma.codigo_civil:art:0001",
+      "tipo": "norma/articulo",
+      "verificacion": "sintaxis_ok=true; violaciones=[] con slugs+tribunales del registro; desde_legado(cl.norma.cc:art:0001, alias cc->codigo_civil) clase=igual",
+      "nota": "El caso más simple: alias de dos letras que se expande al slug canónico."
+    },
+    {
+      "id": "ej-02",
+      "cita_texto": "art. 54 bis del Código del Trabajo",
+      "alias_legado": "ct",
+      "slug_canonico": "codigo_trabajo",
+      "gid_runtime": "cl.norma.ct:art:0054_bis",
+      "gid_v2": "cl.v2.norma.codigo_trabajo:art:0054_bis",
+      "tipo": "norma/articulo con sufijo latino",
+      "verificacion": "sintaxis_ok=true; violaciones=[]; el sufijo bis es identidad (suffixes.json), no decoración",
+      "nota": "bis/ter/quater… van con guion bajo dentro de la etiqueta: 0054_bis, no 54bis ni 0054-bis."
+    },
+    {
+      "id": "ej-03",
+      "cita_texto": "art. 1792-1 del Código Civil",
+      "alias_legado": "cc",
+      "slug_canonico": "codigo_civil",
+      "gid_runtime": "cl.norma.cc:art:1792_1",
+      "gid_v2": "cl.v2.norma.codigo_civil:art:1792_1",
+      "tipo": "norma/articulo con subnúmero",
+      "verificacion": "sintaxis_ok=true; violaciones=[]; la forma 1792-1 con guion es SINTAXIS (falsa)",
+      "nota": "El guion del texto natural se escribe con guion bajo en el GID: 1792_1."
+    },
+    {
+      "id": "ej-04",
+      "cita_texto": "art. 1° inc. 1 del Código del Trabajo",
+      "alias_legado": "ct",
+      "slug_canonico": "codigo_trabajo",
+      "gid_runtime": null,
+      "gid_v2": "cl.v2.norma.codigo_trabajo:art:0001:inc:01",
+      "tipo": "norma/articulo con inciso",
+      "verificacion": "sintaxis_ok=true; violaciones=[]; el runtime NO puede representarlo (a_runtime devuelve None, S23: sin degradación)",
+      "nota": "Hay GID v2 válidos que el runtime legado no puede escribir sin inventar. Eso es una respuesta correcta, no un error."
+    },
+    {
+      "id": "ej-05",
+      "cita_texto": "Código Civil (sin artículo)",
+      "alias_legado": "cc",
+      "slug_canonico": "codigo_civil",
+      "gid_runtime": null,
+      "gid_v2": "cl.v2.norma.codigo_civil",
+      "tipo": "norma sola (raíz)",
+      "verificacion": "sintaxis_ok=true; parse() devuelve kind=norm, unit=None",
+      "nota": "La raíz identifica la norma; el artículo es un segmento opcional."
+    },
+    {
+      "id": "ej-06",
+      "cita_texto": "rol 1234-11 del Tribunal Constitucional (inaplicabilidad)",
+      "alias_legado": null,
+      "slug_canonico": null,
+      "gid_runtime": null,
+      "gid_v2": "cl.v2.sentencia.tc.2011.ina_1234",
+      "tipo": "sentencia (tribunal + año + tipo de rol + número)",
+      "verificacion": "sintaxis_ok=true; violaciones=[] con tribunales del registro (tc: ina/cpr/caa/cpt/cco/cds/inc)",
+      "nota": "Las sentencias no usan slug de norma: usan court_slug + año + rol_tipo. El año de dos dígitos del rol se expande a cuatro."
+    },
+    {
+      "id": "ej-07",
+      "cita_texto": "art. 1° del Código del Trabajo (forma incorrecta codigo_del_trabajo)",
+      "alias_legado": "ct",
+      "slug_canonico": "codigo_trabajo",
+      "gid_runtime": "cl.norma.ct:art:0001",
+      "gid_v2": "cl.v2.norma.codigo_del_trabajo:art:0001",
+      "tipo": "NEGATIVO: slug bien formado pero no registrado",
+      "verificacion": "sintaxis_ok=true; violaciones=['S2: slug no registrado']",
+      "nota": "Formato no es identidad. codigo_del_trabajo suena correcto, pero el registrado es codigo_trabajo."
+    },
+    {
+      "id": "ej-08",
+      "cita_texto": "art. 7 qua (sufijo v1 truncado)",
+      "alias_legado": "cc",
+      "slug_canonico": "codigo_civil",
+      "gid_runtime": "cl.norma.cc:art:0007qua",
+      "gid_v2": null,
+      "tipo": "NEGATIVO: sufijo truncado ambiguo",
+      "verificacion": "desde_legado -> clase=ambiguo, motivo='sufijo v1 truncado (qua/qui…): no se adivina'",
+      "nota": "Ante la duda no se adivina: el sistema se abstiene en vez de inventar bis/quater."
+    },
+    {
+      "id": "ej-09",
+      "cita_texto": "art. 11 (etiqueta sin relleno)",
+      "alias_legado": "cc",
+      "slug_canonico": "codigo_civil",
+      "gid_runtime": "cl.norma.cc:art:11",
+      "gid_v2": "cl.v2.norma.codigo_civil:art:0011",
+      "tipo": "NEGATIVO: etiqueta no canónica que sí se puede normalizar",
+      "verificacion": "desde_legado -> clase=cambia, v2=cl.v2.norma.cc:art:0011 (sin alias_map) / codigo_civil con alias_map",
+      "nota": "11 -> 0011: el número se rellena a cuatro dígitos. La clase 'cambia' dice que la forma cambió."
+    }
+  ],
+  "como_leer_un_gid": [
+    "cl.v2.norma.<slug>[:ver:AAAAMMDD][:art:<etiqueta>[:inc:NN][:num:NN][:lit:<letra>]]",
+    "cl.v2.sentencia.<tribunal>.<año>.<tipo_rol>_<número>[:par:NN]",
+    "Etiqueta de artículo: número con relleno a 4 dígitos + sufijos latinos con guion bajo (0001, 0054_bis, 1792_1).",
+    "El prefijo cl. es Chile: otro país usa su propio prefijo y su propio registro de slugs. Ver scripts/construir_paquete_normas.py (scaffold)."
+  ],
+  "registros_completos": {
+    "normas": "motor/dike_id/_generated/registries/norms.json (153 normas, 151 propuesta + 2 bloqueada)",
+    "aliases": "motor/dike_id/_generated/registries/aliases.json",
+    "tribunales": "motor/dike_id/_generated/registries/courts.json",
+    "sufijos": "motor/dike_id/_generated/registries/suffixes.json",
+    "tipos_unidad": "motor/dike_id/_generated/registries/unit-types.json",
+    "gramatica": "motor/dike_id/_generated/grammar.json (spec 2.0.0)"
+  }
+}
