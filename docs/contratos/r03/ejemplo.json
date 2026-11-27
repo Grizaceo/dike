@@ -1,0 +1,90 @@
+{
+  "contract": "r03-documentary-example-v1",
+  "synthetic": true,
+  "reference_date": "2026-11-26",
+  "units": [
+    {
+      "unit_id": "FICT-U-001",
+      "version": 1,
+      "text": "FICTICIO: regla de coordinación.",
+      "content_sha256": "6a8f15dd265fdbd65439dbfc7909c569fdb2dd3171d86c5ff3ec8852d08d223d",
+      "evidence": {
+        "source_id": "FICT-S-001",
+        "path_or_url": "fixture://r03/fuente",
+        "line_start": 1,
+        "line_end": 1,
+        "source_type": "internal_doc",
+        "sha256": "222d8d4c9f8cf8c7e79c9ee6d8b0403eb919d3742c3dbf0e3adb154d828941ee",
+        "claim_supported": "FICTICIO: regla de coordinación."
+      },
+      "layer": "SEALED_SOURCE"
+    },
+    {
+      "unit_id": "FICT-U-002",
+      "version": 1,
+      "text": "FICTICIO: excepción de coordinación.",
+      "content_sha256": "9fb3bc38a236b4560fd874fc499811b1625887ec2edf81fcfd23a68fa16dd193",
+      "evidence": {
+        "source_id": "FICT-S-001",
+        "path_or_url": "fixture://r03/fuente",
+        "line_start": 2,
+        "line_end": 2,
+        "source_type": "internal_doc",
+        "sha256": "222d8d4c9f8cf8c7e79c9ee6d8b0403eb919d3742c3dbf0e3adb154d828941ee",
+        "claim_supported": "FICTICIO: excepción de coordinación."
+      },
+      "layer": "SEALED_SOURCE"
+    }
+  ],
+  "relation": {
+    "relation_id": "FICT-R-001",
+    "version": 1,
+    "source_unit_id": "FICT-U-002",
+    "target_unit_id": "FICT-U-001",
+    "edge_type": "FICT_EXCEPTS",
+    "meaning": "El supuesto ficticio de U002 exceptúa la regla ficticia U001; sin inferencia transitiva ni simetría.",
+    "valid_from": "2026-01-01",
+    "valid_until": "2027-01-01",
+    "layer": "APPROVED_TOPOLOGY",
+    "review_status": "APPROVED",
+    "evidence": {
+      "source_id": "FICT-S-001",
+      "path_or_url": "fixture://r03/fuente",
+      "line_start": 2,
+      "line_end": 2,
+      "source_type": "internal_doc",
+      "sha256": "222d8d4c9f8cf8c7e79c9ee6d8b0403eb919d3742c3dbf0e3adb154d828941ee",
+      "claim_supported": "FICTICIO: excepción de coordinación."
+    }
+  },
+  "decision_example": {
+    "authority": "SIMULATED_NOT_AUTHENTICATION",
+    "binding_sha256": "f5162bd658f7ae7dbb12d58f6871814ed460d89b225b551b3c5e8e58c6ea4ed8"
+  },
+  "support": {
+    "relation_ids": [
+      "FICT-R-001"
+    ],
+    "versions": {
+      "relations": {
+        "FICT-R-001": 1
+      },
+      "units": {
+        "FICT-U-001": 1,
+        "FICT-U-002": 1
+      }
+    },
+    "unit_hashes": {
+      "FICT-U-001": "6a8f15dd265fdbd65439dbfc7909c569fdb2dd3171d86c5ff3ec8852d08d223d",
+      "FICT-U-002": "9fb3bc38a236b4560fd874fc499811b1625887ec2edf81fcfd23a68fa16dd193"
+    }
+  },
+  "history_example": [
+    {
+      "event_id": "FICT-EVT-001",
+      "kind": "REVIEW_EXAMPLE",
+      "at": "2026-11-26",
+      "effect": "EXAMPLE_ONLY_NOT_DELIVERY"
+    }
+  ]
+}
