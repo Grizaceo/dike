@@ -63,7 +63,7 @@ Once the public release exists, install `<owner>/dike/hermes-plugin --ref <full 
 
 ## Risk disclosures
 
-Runs a finite-timeout Python subprocess with a minimal environment, stripped of agent credentials. Reads a user-specified regular `.md` or `.txt` file; refuses symlink paths and accepts at most 400000 UTF-8 bytes, also for pasted text. No network is needed by the verifier after plugin dependencies are installed. Dependency installation may access package registries.
+Runs a finite-timeout Python subprocess with a minimal environment, stripped of agent credentials. Reads a user-specified regular `.md` or `.txt` file; refuses symlinked final file paths (symlinked parent directories are permitted) and accepts at most 400000 UTF-8 bytes, also for pasted text. No network is needed by the verifier after plugin dependencies are installed. Dependency installation may access package registries.
 
 Corpus installation and caches live under the current profile's `plugin-data/dike`; HOME is redirected there, not to the operator's home. The adapter writes temporary documents, installs persistent corpus data and permits engine caches. **Do not invoke it if the user prohibits these writes.** This does not imply Hermes itself has a zero-write mode.
 

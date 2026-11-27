@@ -179,7 +179,17 @@ def build(config_path: Path, out: Path, *, retrieved_at: str | None = None, forc
         if spec.get("o_articulos"):
             arts = [(int(a["numero"]), " ".join(str(a["texto"]).split())) for a in spec["o_articulos"]]
         elif spec.get("articulos_file"):
-            text = (base_dir / spec["articulos_file"]).read_text(encoding="utf-8")
+            # M1: el texto debe vivir dentro del directorio de la config.
+            # Una ruta absoluta o con ../ (o un symlink que escape) haría
+            # que el constructor leyera archivos locales arbitrarios de
+            # quien ejecuta el build con una config de un tercero.
+            base_resuelta = base_dir.resolve()
+            entrada = (base_resuelta / str(spec["articulos_file"])).resolve()
+            if not entrada.is_relative_to(base_resuelta):
+                raise ValueError(
+                    f"norma {slug}: articulos_file fuera del directorio de config: "
+                    f"{spec['articulos_file']!r} (usá una ruta dentro de {base_resuelta})")
+            text = entrada.read_text(encoding="utf-8")
             arts = split_articles(text, pattern)
         else:
             raise ValueError(f"norma {slug}: falta articulos_file u o_articulos")
@@ -254,6 +264,12 @@ def validate(pack: Path) -> dict:
     core = {k: v for k, v in man.items() if k != "manifestCoreSha256"}
     if man.get("manifestCoreSha256") != sha_bytes(canon(core)):
         errors.append("manifestCoreSha256 no coincide (MANIFEST manipulado o corrupto)")
+    # M2: el paquete no puede contener symlinks: validate() sigue los
+    # enlaces al leer/hashear y copytree los materializaría, con lo que
+    # un paquete artesanal podría colar contenido externo al MANIFEST.
+    for p in sorted(pack.rglob("*")):
+        if p.is_symlink():
+            errors.append(f"symlink dentro del paquete: {p.relative_to(pack)}")
     for name in ("pack.json", "BUILD_REPORT.json", "MANIFEST.json"):
         f = pack / name
         if f.is_file() and f.read_bytes() != canon(json.loads(f.read_text(encoding="utf-8"))):

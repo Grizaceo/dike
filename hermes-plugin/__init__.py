@@ -292,11 +292,13 @@ def _texto_input(args):
     if not isinstance(value, str) or not value.strip():
         raise ValueError('input must be a nonempty string')
     if 'ruta' in args:
-        # P2-2: check symlinks on the original path, then resolve for safety.
+        # L1: el llamador especificó la ruta explícitamente, así que los
+        # directorios padre enlazados se permiten (antes cualquier padre
+        # symlink rechazaba archivos legítimos). Lo que nunca se sigue es
+        # el componente final: is_symlink() acá + O_NOFOLLOW al abrir.
         path = Path(value).expanduser()
-        if path.suffix.lower() not in ('.md', '.txt') or any(p.is_symlink() for p in [path, *path.parents]):
+        if path.suffix.lower() not in ('.md', '.txt') or path.is_symlink():
             raise ValueError('only regular .md/.txt files without symlinks are accepted')
-        # P2-2: resolve after symlink check to handle any remaining edge cases.
         path = path.resolve()
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         with os.fdopen(fd, 'rb') as stream:

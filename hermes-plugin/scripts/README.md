@@ -42,6 +42,10 @@ mezclar paquetes): usá `--force` solo si querés reconstruir encima.
 - **No inventa textos**: si un archivo no tiene artículos, si un texto
   queda truncado o si falta la atribución de la fuente, falla con error.
 - **No baja nada de internet** y no usa API keys.
+- `articulos_file` debe quedar dentro del directorio de la config
+  (rutas absolutas, `../` o symlinks que escapen del directorio se rechazan; una ruta absoluta dentro del directorio se admite): una
+  config de un tercero no puede hacer que el constructor lea archivos
+  locales arbitrarios.
 
 ## Ejemplo listo para probar
 
