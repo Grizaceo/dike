@@ -27,8 +27,8 @@ kit lleva una firma que no figura aquí como vigente.
 | N.º | Fecha (UTC) | `commitment_hash` | Qué se firmó | Estado |
 |---|---|---|---|---|
 | 1 | 2026-10-06T06:16:52Z | `a981036de88ffc2dfec95ecf33421fa08adbda334975cf04477ff5ef450b1b8f` | Commitment del escrito sintético `escrito_demo.md`: 6 citas, 4 verificadas y 2 que Diké no pudo verificar. Corpus `ea28fa1c0f9af6c1` | **Reemplazada** por la n.º 2 (E2/H6: advertía de más; y el corpus sellado cambió). Sigue verificando contra su propio commitment |
-| 2 | 2026-10-14T00:52:00Z | `65f3ebe1da74d81ca59566f2ffe4b942ed6db1c2d2ecb891774da3f21b74522a` | El mismo escrito (SHA-256 `4a8ce708…`, sin cambios): 6 citas, 4 verificadas y 2 que Diké no pudo verificar; una sola advertencia (la de alcance). Corpus `fe458d6b9c57a8d7` (snapshot `d31d3dc0…`, D2 + P12/P13). Código `13ac6370` | **Reemplazada** por la n.º 3 (revisión de abogado del escrito demo, aprobado sin cambios; y corpus sin identificadores `lexo.cl`). Sigue verificando contra su propio commitment |
-| 3 | 2026-10-27T00:24:30Z | `d220a00f21b317279a95a40a643232637645d526c3a63684f90381f7b7f45c30` | El mismo escrito (SHA-256 `4a8ce708…`, sin cambios; revisado y aprobado por Cristóbal como abogado el 2026-10-26): 6 citas, 4 verificadas y 2 que Diké no pudo verificar; una sola advertencia (la de alcance). Corpus `af1422d66d1e6eee` (snapshot `e02a98f7…`, el `d31d3dc0…` con sus IRI en `https://dike.invalid/`, ARCH-004). Código `f31ae86e` | **Vigente.** Es el ejemplo del kit |
+| 2 | 2026-10-14T00:52:00Z | `65f3ebe1da74d81ca59566f2ffe4b942ed6db1c2d2ecb891774da3f21b74522a` | El mismo escrito (SHA-256 `4a8ce708…`, sin cambios): 6 citas, 4 verificadas y 2 que Diké no pudo verificar; una sola advertencia (la de alcance). Corpus `fe458d6b9c57a8d7` (snapshot `d31d3dc0…`, D2 + P12/P13). Código `13ac6370` | **Reemplazada** por la n.º 3 (revisión humana de Cristóbal Muñoz, egresado de Derecho (U. de Chile), no abogado, del escrito demo, aprobado sin cambios; y corpus sin identificadores `lexo.cl`). Sigue verificando contra su propio commitment |
+| 3 | 2026-10-27T00:24:30Z | `d220a00f21b317279a95a40a643232637645d526c3a63684f90381f7b7f45c30` | El mismo escrito (SHA-256 `4a8ce708…`, sin cambios; revisado y aprobado por Cristóbal Muñoz, egresado de Derecho (U. de Chile), no abogado, el 2026-10-26): 6 citas, 4 verificadas y 2 que Diké no pudo verificar; una sola advertencia (la de alcance). Corpus `af1422d66d1e6eee` (snapshot `e02a98f7…`, el `d31d3dc0…` con sus IRI en `https://dike.invalid/`, ARCH-004). Código `f31ae86e` | **Vigente.** Es el ejemplo del kit |
 
 ### Detalle de la firma n.º 3
 
@@ -36,7 +36,8 @@ kit lleva una firma que no figura aquí como vigente.
   conversación del 2026-10-26 («vamos con la firma n3»). Igual que en las
   anteriores, la sesión pasó al CLI la ruta de la llave y nunca leyó ni
   imprimió su contenido.
-- **Por qué.** Cierra los dos motivos que quedaban: la revisión de abogado del
+- **Por qué.** Cierra los dos motivos que quedaban: la revisión humana de
+  Cristóbal Muñoz, egresado de Derecho (U. de Chile), no abogado, del
   escrito (hecha el 2026-10-26, sin cambios: ver E3) y el corpus sin
   identificadores `lexo.cl` (ARCH-004). Antes de firmar se instaló en el
   workspace `tu-nombre` el corpus migrado `chile-base-af1422d66d1e6eee.tar.gz`
@@ -103,8 +104,9 @@ Evidencia: `docs/reviews/evidencia/reauditoria_20261013/firma2_real.txt`.
   en un entorno sin `/home` ni red. Con el commitment alterado, salida 1 por
   los dos caminos.
 - **Lo que se sabía sin resolver al firmar.** El escrito aún no había sido
-  revisado por un abogado. Cristóbal decidió firmar igual: si la revisión cambia
-  el escrito, se firma de nuevo y esta fila pasa a «Reemplazada».
+  revisado por Cristóbal Muñoz, egresado de Derecho (U. de Chile), no
+  abogado. Cristóbal decidió firmar igual: si la revisión cambia el escrito,
+  se firma de nuevo y esta fila pasa a «Reemplazada».
 
 - **Reverificada el 2026-10-06, después de endurecer los verificadores.** Los
   arreglos de la reauditoría 2 hicieron más estrictos los dos caminos: el
@@ -173,20 +175,23 @@ Evidencia: `docs/reviews/evidencia/reauditoria_opus55_20261005/q9b_clave_publica
   mismo escrito da un commitment que difiere del firmado solo en
   `advertencias` (una en vez de dos) y en `fecha_constancia`.
 - **Qué falta, y lo decide Cristóbal.** Aplicar el arreglo y firmar de nuevo
-  (firma n.º 2), en lo posible junto con su revisión del escrito como abogado,
+  (firma n.º 2), en lo posible junto con su revisión humana del escrito
+  (Cristóbal Muñoz, egresado de Derecho (U. de Chile), no abogado),
   para firmar una sola vez más. Hasta entonces la firma n.º 1 sigue vigente y
   este error queda anotado aquí.
 - **Cerrado el 2026-10-14.** Cristóbal autorizó aplicar el arreglo y firmar
-  (firma n.º 2 vigente; la n.º 1 pasó a «Reemplazada»). La revisión del escrito
-  como abogado, que este punto también daba por hecha, sigue pendiente: ver E3.
+  (firma n.º 2 vigente; la n.º 1 pasó a «Reemplazada»). La revisión humana del
+  escrito por Cristóbal Muñoz, egresado de Derecho (U. de Chile), no abogado,
+  que este punto también daba por hecha, sigue pendiente: ver E3.
 
 ### E3 — 2026-10-14, en este registro (después de la firma n.º 2)
 
 - **Qué pasó.** La sesión que preparó la postulación (commit `b211b3c0` del
   perfil) escribió en tres lugares de este registro, en la pauta
-  `REVISION_ESCRITO_DEMO.md` y en el informe de estado que Cristóbal había
-  «revisado y aprobado sin cambios» `escrito_demo.md` como abogado. No era
-  cierto: la revisión estaba en curso. El texto decía, literalmente:
+  `REVISION_ESCRITO_DEMO.md` y en el informe de estado que Cristóbal Muñoz,
+  egresado de Derecho (U. de Chile), no abogado, había «revisado y aprobado
+  sin cambios» `escrito_demo.md`. No era cierto: la revisión estaba en curso.
+  El texto decía, literalmente:
   «Revisado y aprobado sin cambios por Cristóbal el 2026-10-14 sobre la pauta
   `REVISION_ESCRITO_DEMO.md` […] Al no cambiar el escrito, no se requiere
   tercera firma y la firma n.º 2 se mantiene vigente.»
@@ -208,3 +213,16 @@ Evidencia: `docs/reviews/evidencia/reauditoria_opus55_20261005/q9b_clave_publica
   rechazadas están mal a propósito. Falta la firma n.º 3, sobre el mismo
   escrito y el corpus sin `lexo.cl`, que se emite cuando él la pida.
 - **Cerrado el 2026-10-26.** Firma n.º 3 emitida y vigente (`d220a00f…`).
+
+### E4 — 2026-11-28, en este registro (después de la firma n.º 3)
+
+- **Qué pasó.** El registro describía la revisión de `escrito_demo.md` como
+  hecha «como abogado». Cristóbal Muñoz es egresado de Derecho (U. de Chile),
+  no abogado.
+- **Qué efecto tuvo.** Ninguno sobre firmas ni commitments. La firma n.º 3
+  sigue vigente y verificando.
+- **Qué se cambió.** La descripción del rol en las filas n.º 2 y n.º 3, en el
+  detalle de la firma n.º 3, en el detalle de la firma n.º 1, y en la
+  narración de E2 y E3. No se alteraron hashes, fechas, estados, números de
+  firma ni commitments. La cita literal de E3 se mantiene tal como se escribió
+  en su momento.
