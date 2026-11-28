@@ -109,4 +109,4 @@ Si decides modificar el texto de `escrito_demo.md`, el procedimiento obligatorio
 4. **Emitir la firma n.º 3 a `/tmp`** pasando la ruta en `LEXO_CONTENT_SIGNING_KEY_PATH`.
 5. **Comprobar la clave pública emitida** byte a byte contra `content-signing-key.pub`.
 6. **Verificar por los dos caminos** de `KEYS.md` (en aislamiento sin `/home` ni red) y ejecutar el **control negativo** (`citas_fallidas` `2 -> 0` debe salir `1`).
-7. **Copiar al kit** (`commitment.json` y `commitment.sig.json`) y **actualizar `REGISTRO_DE_FIRMAS.md`**: agregar la fila n.º 3 como `**Vigente.**` y pasar la fila n.º 2 a `**Reemplazada** por la n.º 3 (revisión de abogado del escrito demo)`.
+7. **Copiar al kit** (`commitment.json` y `commitment.sig.json`) y **actualizar `REGISTRO_DE_FIRMAS.md`**: agregar la fila n.º 3 como `**Vigente.**` y pasar la fila n.º 2 a `**Reemplazada** por la n.º 3 (revisión humana de Cristóbal Muñoz, egresado de Derecho (U. de Chile), no abogado, del escrito demo)`.
